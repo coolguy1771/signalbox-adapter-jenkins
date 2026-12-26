@@ -2,6 +2,8 @@ module github.com/coolguy1771/signalbox-adapter-jenkins
 
 go 1.27.0
 
+toolchain go1.27.5
+
 require (
 	github.com/coolguy1771/signalbox v0.0.0
 	github.com/coolguy1771/signalbox-sdk v0.0.0
