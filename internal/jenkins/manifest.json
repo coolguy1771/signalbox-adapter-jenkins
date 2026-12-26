@@ -1,0 +1,23 @@
+{
+  "implementation_id": "jenkins",
+  "version": "0.1.0",
+  "contracts": [{"domain": "ci", "range": ">=1.0 <2.0"}],
+  "capabilities": [
+    {
+      "id": "ci.pipeline-runs.create",
+      "identity_modes": ["USER_ENROLLED_TOKEN", "SERVICE"],
+      "required_provider_permissions": ["Overall/Read", "Job/Read", "Job/Build"],
+      "write_guarantee": "CORRELATION_LOOKUP",
+      "revision_guarantee": "VERIFIED",
+      "cancel_supported": true
+    },
+    {
+      "id": "ci.pipeline-runs.cancel",
+      "identity_modes": ["USER_ENROLLED_TOKEN", "SERVICE"],
+      "required_provider_permissions": ["Overall/Read", "Job/Read", "Job/Cancel"],
+      "write_guarantee": "CONVERGENT"
+    }
+  ],
+  "discovery_modes": ["SWEEP"],
+  "native_scope_kind": "JENKINS_FOLDER"
+}
